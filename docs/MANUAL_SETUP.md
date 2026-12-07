@@ -50,39 +50,40 @@ This document provides detailed instructions for manually setting up each config
 2.  Create an `eslint.config.js` file in your project root that exports or
     extends our base eslint config:
 
-    ```javascript
-    import { eslintConfigs } from '@codefish/dev-configs';
+        ```javascript
+        import { eslintConfigs } from '@codefish/dev-configs';
 
-    export default eslintConfigs.expo;
-    ```
+        export default eslintConfigs.expo;
+        ```
 
-    Or if you need to customise the configuration:
+        Or if you need to customise the configuration:
 
-    ```javascript
-    import { defineConfig } from 'eslint/config';
-    import { eslintConfigs } from '@codefish/dev-configs';
+        ```javascript
+        import { defineConfig } from 'eslint/config';
+        import { eslintConfigs } from '@codefish/dev-configs';
 
-    export default defineConfig([
-        ...eslintConfigs.expo,
-        {
-            // Your custom rules here
-            rules: {
-                'no-console': 'warn',
+        export default defineConfig([
+            ...eslintConfigs.expo,
+            {
+                // Your custom rules here
+                rules: {
+                    'no-console': 'warn',
+                },
             },
-        },
-    ]);
-    ```
+        ]);
+        ```
 
-    #### Available Configs
+        #### Available Configs
 
-    | Project Type   | Config                        |
-    | -------------- | ----------------------------- |
-    | Next.js        | `eslintConfigs.nextjs`        |
-    | TanStack Start | `eslintConfigs.tanstackStart` |
-    | Vite           | `eslintConfigs.vite`          |
-    | Expo           | `eslintConfigs.expo`          |
-    | Node           | `eslintConfigs.node`          |
-    | shadcn/ui      | `eslintConfigs.shadcn`        |
+        | Project Type   | Config                        |
+        | -------------- | ----------------------------- |
+        | Next.js        | `eslintConfigs.nextjs`        |
+        | TanStack Start | `eslintConfigs.tanstackStart` |
+        | Vite           | `eslintConfigs.vite`          |
+        | Expo           | `eslintConfigs.expo`          |
+        | Node           | `eslintConfigs.node`          |
+        | shadcn/ui      | `eslintConfigs.shadcn`        |
+        | TanStack Query | `eslintConfigs.tanstackQuery` |
 
 ### Monorepo setup
 
@@ -106,6 +107,15 @@ export default defineConfig([
         },
     },
 ]);
+```
+
+### TanStack Query rules
+
+`eslintConfigs.tanstackQuery` adds [`@tanstack/eslint-plugin-query`](https://tanstack.com/query/latest/docs/eslint/eslint-plugin-query).
+Extend it alongside the project config in any project that uses TanStack Query:
+
+```javascript
+export default defineConfig([...eslintConfigs.expo, ...eslintConfigs.tanstackQuery]);
 ```
 
 ### Design-system rules (shadcn/ui)
